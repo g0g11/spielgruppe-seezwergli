@@ -226,8 +226,8 @@ ul { padding-left: 1.2em; }
 @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(5px) rotate(2deg); } }
 
 @media (max-width: 860px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-art { max-width: 460px; margin: 0 auto; order: -1; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { width: 100%; max-width: 460px; justify-self: center; margin: 0 auto; order: -1; }
 }
 
 /* ---------- Zitat-Band ---------- */
@@ -433,9 +433,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
 .slot-table .choice span { justify-content: flex-start; padding: .55rem .7rem; font-size: .9rem; }
 @media (max-width: 520px) { .slot-table .choice span { font-size: .8rem; padding: .5rem; gap: .35rem; } .slot-table td:first-child { font-size: .9rem; } }
 
-.check { display: flex; gap: .7rem; align-items: flex-start; font-size: .97rem; cursor: pointer; }
-.check input { flex: none; width: 22px; height: 22px; margin-top: .15rem; accent-color: var(--tuerkis-dark); cursor: pointer; }
-.check + .check { margin-top: .8rem; }
+.field label.check, .check { display: flex; gap: .7rem; align-items: flex-start; font-size: .97rem; font-weight: 400; line-height: 1.5; margin-bottom: 0; cursor: pointer; }
+.check input { flex: none; width: 22px; height: 22px; margin: .1rem 0 0; accent-color: var(--tuerkis-dark); cursor: pointer; }
+.field label.check + label.check { margin-top: .8rem; }
 .field.invalid .check { color: var(--rot-dark); }
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
