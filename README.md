@@ -9,7 +9,7 @@ Es gibt zurzeit **zwei Designvorschläge** mit gleichen Inhalten und gleichen Fo
 | Ordner | Version | Charakter |
 |---|---|---|
 | `site/` | Version 1 «Bunt» | verspielt, Regenbogen-Logo mit Zwerg als «i», Fredoka/Nunito, Anmeldung auf einer Seite |
-| `site-v2/` | Version 2 «Seeufer» | ruhig und warm, Logo Segelboot mit Zipfelmützen-Segel, Fraunces/Figtree, Anmeldung in 4 Schritten mit Kostenrechner |
+| `site-v2/` | Version 2 «Seeufer» | warm und fröhlich, Logo Zwerg im Boot mit Zipfelmütze als Segel, Fraunces/Figtree, Anmeldung in 4 Schritten mit Kostenrechner |
 
 Vorschau auf GitHub Pages: https://g0g11.github.io/spielgruppe-seezwergli/ (Auswahlseite aus `preview/`, Versionen unter `/v1/` und `/v2/`). Nach dem Entscheid wird die gewählte Version zu `site/`, der andere Ordner und `preview/` werden entfernt.
 

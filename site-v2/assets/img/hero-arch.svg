@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 580" role="img" aria-labelledby="t">
-  <title id="t">Ein kleines Segelboot mit einem Zipfelmützen-Segel auf dem See, dahinter Berge und die Morgensonne</title>
+  <title id="t">Ein fröhlicher Zwerg segelt im gelben Boot über den See, seine Zipfelmütze ist das Segel</title>
   <style>
-    .boat { animation: rock 5s ease-in-out infinite; transform-origin: 250px 420px; }
-    .sun { animation: glow 6s ease-in-out infinite; transform-origin: 340px 200px; }
+    .boat { animation: rock 5s ease-in-out infinite; transform-origin: 250px 470px; }
+    .sun { animation: glow 6s ease-in-out infinite; transform-origin: 120px 190px; }
     .ripple { animation: ripple 6s ease-in-out infinite; }
     .ripple2 { animation: ripple 8s ease-in-out infinite reverse; }
     .cloud { animation: drift 18s ease-in-out infinite; }
@@ -15,56 +15,56 @@
   <defs>
     <clipPath id="arch"><path d="M0 580 V240 A240 240 0 0 1 480 240 V580 Z"/></clipPath>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#bfe8e4"/><stop offset=".6" stop-color="#f9e3cf"/><stop offset="1" stop-color="#ffd8bf"/>
+      <stop offset="0" stop-color="#8fe0e6"/><stop offset=".6" stop-color="#fff0c4"/><stop offset="1" stop-color="#ffe2c2"/>
     </linearGradient>
     <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3cb9bf"/><stop offset="1" stop-color="#0b7f87"/>
+      <stop offset="0" stop-color="#2ec4c9"/><stop offset="1" stop-color="#0c8c95"/>
     </linearGradient>
   </defs>
   <g clip-path="url(#arch)">
     <rect width="480" height="580" fill="url(#sky)"/>
-    <g class="sun"><circle cx="340" cy="200" r="58" fill="#ffc857"/><circle cx="340" cy="200" r="80" fill="#ffc857" opacity=".18"/></g>
+    <g class="sun"><circle cx="120" cy="190" r="50" fill="#ffc93c"/><circle cx="120" cy="190" r="72" fill="#ffc93c" opacity=".2"/></g>
     <g class="cloud" fill="#fff8ee" opacity=".95">
-      <ellipse cx="120" cy="140" rx="52" ry="16"/><ellipse cx="146" cy="128" rx="30" ry="18"/><ellipse cx="98" cy="132" rx="22" ry="13"/>
+      <ellipse cx="380" cy="120" rx="48" ry="15"/><ellipse cx="404" cy="108" rx="28" ry="17"/><ellipse cx="358" cy="112" rx="20" ry="12"/>
     </g>
     <!-- Bergketten -->
-    <path d="M0 320 L70 250 L120 285 L190 215 L260 290 L320 250 L400 300 L480 255 V360 H0 Z" fill="#9fd3cc"/>
+    <path d="M0 320 L70 250 L120 285 L190 215 L260 290 L320 250 L400 300 L480 255 V360 H0 Z" fill="#a6e3c0"/>
     <path d="M190 215 L214 240 L202 238 L190 248 L178 236 L168 240 Z" fill="#fff8ee"/>
-    <path d="M0 345 Q80 300 160 330 T320 322 T480 315 V380 H0 Z" fill="#5fb8ae"/>
-    <path d="M0 365 Q120 345 240 360 T480 352 V390 H0 Z" fill="#2f9d8f"/>
+    <path d="M0 345 Q80 300 160 330 T320 322 T480 315 V380 H0 Z" fill="#5cc98f"/>
+    <path d="M0 365 Q120 345 240 360 T480 352 V390 H0 Z" fill="#2fa36b"/>
     <!-- Dorf -->
     <g transform="translate(68 338)">
       <rect x="0" y="10" width="20" height="16" fill="#fff8ee"/><path d="M-3 12 L10 0 L23 12 Z" fill="#ff6b4a"/>
       <rect x="26" y="6" width="9" height="20" fill="#fff8ee"/><path d="M24 8 L30.5 -6 L37 8 Z" fill="#17323a"/>
-      <rect x="40" y="13" width="18" height="13" fill="#fff8ee"/><path d="M38 15 L49 5 L60 15 Z" fill="#ffc857"/>
+      <rect x="40" y="13" width="18" height="13" fill="#fff8ee"/><path d="M38 15 L49 5 L60 15 Z" fill="#ffc93c"/>
     </g>
     <!-- See -->
     <rect x="0" y="385" width="480" height="200" fill="url(#water)"/>
-    <ellipse cx="340" cy="400" rx="70" ry="6" fill="#ffc857" opacity=".45"/>
+    <ellipse cx="120" cy="398" rx="60" ry="6" fill="#ffc93c" opacity=".5"/>
     <g class="ripple" stroke="#bfe8e4" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75">
       <path d="M40 430 h46"/><path d="M370 445 h60"/><path d="M60 520 h80"/>
     </g>
     <g class="ripple2" stroke="#fff8ee" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55">
       <path d="M300 410 h40"/><path d="M320 530 h70"/><path d="M180 555 h50"/>
     </g>
-    <!-- Boot -->
+    <!-- Boot: Zwerg, dessen Zipfelmütze das Segel ist -->
     <g class="boat">
-      <path d="M170 448 Q250 470 330 448" stroke="#0b7f87" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round"/>
-      <line x1="250" y1="250" x2="250" y2="428" stroke="#17323a" stroke-width="5" stroke-linecap="round"/>
-      <path d="M182 418 C196 370 214 318 240 276 C258 246 290 244 302 266 C284 268 276 284 280 312 C285 350 297 388 314 418 Z" fill="#ff6b4a"/>
-      <path d="M240 276 C258 246 290 244 302 266 C290 262 278 266 270 276 Z" fill="#e04f31" opacity=".6"/>
-      <circle cx="305" cy="270" r="13" fill="#fff8ee"/>
-      <rect x="176" y="408" width="146" height="18" rx="9" fill="#e04f31"/>
-      <!-- kleiner Zwerg im Boot -->
-      <g transform="translate(204 386)">
-        <path d="M2 18 L14 -6 L26 18 Z" fill="#ffc857"/><circle cx="15" cy="-6" r="4" fill="#fff8ee"/>
-        <circle cx="14" cy="26" r="11" fill="#ffd9c2"/>
-        <circle cx="10.5" cy="25" r="1.6" fill="#17323a"/><circle cx="17.5" cy="25" r="1.6" fill="#17323a"/>
-        <path d="M10.5 30 Q14 33 17.5 30" stroke="#17323a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <rect x="0" y="15" width="28" height="5" rx="2.5" fill="#e0a92e"/>
+      <ellipse cx="250" cy="482" rx="140" ry="10" fill="#0c8c95" opacity=".35"/>
+      <g transform="translate(48 128) scale(5)">
+        <path d="M25 47 C26 36 30 24 37 15.5 C42 9.5 52 9 56.5 15 C51.5 15 48.5 18.5 49.5 25 C50.6 33 53 41 56 47 Z" fill="#ff6b4a"/>
+        <path d="M37 15.5 C42 9.5 52 9 56.5 15 C52 13.6 46.5 14.4 42.5 18 Z" fill="#e04f31"/>
+        <circle cx="57" cy="15.5" r="4.6" fill="#ffffff"/>
+        <rect x="23" y="44.5" width="35" height="6" rx="3" fill="#e04f31"/>
+        <circle cx="40.5" cy="56" r="9.5" fill="#ffd9c2"/>
+        <circle cx="37" cy="54.5" r="1.6" fill="#17323a"/>
+        <circle cx="44" cy="54.5" r="1.6" fill="#17323a"/>
+        <circle cx="34" cy="58.2" r="2.2" fill="#ff8fb8"/>
+        <circle cx="47" cy="58.2" r="2.2" fill="#ff8fb8"/>
+        <path d="M37.4 58.4 Q40.5 61.4 43.6 58.4" stroke="#17323a" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M16 61 H65 L59.5 69.5 Q58.2 71.5 55.6 71.5 H25.4 Q22.8 71.5 21.5 69.5 Z" fill="#ffc93c"/>
+        <rect x="16" y="60" width="49" height="4" rx="2" fill="#f2a91b"/>
+        <circle cx="27" cy="66" r="1.6" fill="#ffffff"/><circle cx="34" cy="66" r="1.6" fill="#ffffff"/><circle cx="47" cy="66" r="1.6" fill="#ffffff"/><circle cx="54" cy="66" r="1.6" fill="#ffffff"/>
       </g>
-      <path d="M150 428 H350 L332 462 Q328 470 318 470 H182 Q172 470 168 462 Z" fill="#f6efe4"/>
-      <path d="M160 440 H340" stroke="#e3d6c2" stroke-width="4"/>
     </g>
     <!-- Schilf im Vordergrund -->
     <g stroke="#17323a" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8">
