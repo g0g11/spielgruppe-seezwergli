@@ -4,8 +4,19 @@ Webseite der Spielgruppe Seezwergli in Altendorf SZ. Sie ist statisch auf Azure 
 
 ## Aufbau
 
+Es gibt zurzeit **zwei Designvorschläge** mit gleichen Inhalten und gleichen Formularfeldern (beide nutzen dieselbe Azure Function):
+
+| Ordner | Version | Charakter |
+|---|---|---|
+| `site/` | Version 1 «Bunt» | verspielt, Regenbogen-Logo mit Zwerg als «i», Fredoka/Nunito, Anmeldung auf einer Seite |
+| `site-v2/` | Version 2 «Seeufer» | ruhig und warm, Logo Segelboot mit Zipfelmützen-Segel, Fraunces/Figtree, Anmeldung in 4 Schritten mit Kostenrechner |
+
+Vorschau auf GitHub Pages: https://g0g11.github.io/spielgruppe-seezwergli/ (Auswahlseite aus `preview/`, Versionen unter `/v1/` und `/v2/`). Nach dem Entscheid wird die gewählte Version zu `site/`, der andere Ordner und `preview/` werden entfernt.
+
 ```
 site/                 Statische Webseite (ohne Build-Schritt, direkt hochladbar)
+site-v2/              Zweiter Designvorschlag, gleicher Aufbau wie site/
+preview/              Auswahlseite für die Designvorschau auf GitHub Pages
   index.html          Startseite mit allen Abschnitten (Über uns, Philosophie, Angebot, Anmeldung, FAQ, Kontakt)
   bedingungen.html    Allgemeine Bedingungen (ENTWURF, siehe unten)
   impressum.html, datenschutz.html

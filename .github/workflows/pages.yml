@@ -3,7 +3,7 @@ name: Designvorschau (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "site-v2/**", "preview/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -23,16 +23,25 @@ jobs:
 
       - name: Vorschau zusammenstellen
         run: |
-          cp -r site _site
+          mkdir -p _site
+          cp preview/index.html _site/index.html
+          cp -r site _site/v1
+          cp -r site-v2 _site/v2
+
           # Vorschau nicht indexieren und als Entwurf kennzeichnen
-          banner='<div style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:999;background:#1f2a44;color:#fff;font:700 13px/1.3 Nunito,system-ui,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap">Designvorschau · Formulare noch nicht aktiv</div>'
-          for f in _site/*.html; do
-            sed -i 's#<meta name="robots"[^>]*>##' "$f"
-            sed -i 's#<head>#<head>\n  <meta name="robots" content="noindex,nofollow">#' "$f"
-            sed -i "s|<body>|<body>\n  ${banner}|" "$f"
-          done
+          mark() {
+            dir="$1"; label="$2"
+            banner="<div style=\"position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:999;background:#17323a;color:#fff;font:600 13px/1.3 system-ui,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap\">${label} · Designvorschau, Formulare inaktiv · <a href=\"../\" style=\"color:#ffc857\">Zur Auswahl</a></div>"
+            for f in "$dir"/*.html; do
+              sed -i 's|<meta name="robots"[^>]*>||' "$f"
+              sed -i 's|<head>|<head>\n  <meta name="robots" content="noindex,nofollow">|' "$f"
+              sed -i "s|<body>|<body>\n  ${banner}|" "$f"
+            done
+            rm -f "$dir/robots.txt" "$dir/sitemap.xml"
+          }
+          mark _site/v1 "Version 1: Bunt"
+          mark _site/v2 "Version 2: Seeufer"
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
-          rm -f _site/sitemap.xml
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

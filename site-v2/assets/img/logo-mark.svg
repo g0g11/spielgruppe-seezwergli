@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Seezwergli Logo: Segelboot mit Zipfelmützen-Segel">
+  <defs><clipPath id="m"><circle cx="32" cy="32" r="30"/></clipPath></defs>
+  <circle cx="32" cy="32" r="30" fill="#0f9aa3"/>
+  <g clip-path="url(#m)">
+    <circle cx="49" cy="17" r="6" fill="#ffc857"/>
+    <path d="M-2 50 Q8 44 18 48 T38 47 T66 46 V70 H-2 Z" fill="#0b7f87"/>
+    <!-- Segel = Zipfelmütze -->
+    <line x1="32" y1="14" x2="32" y2="42" stroke="#17323a" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M21 40 C24 31 27 22 31 15 C34 10 39 10 41 13.5 C38 13.8 36.6 16.5 37.4 21 C38.4 28 40.6 34.5 43.5 40 Z" fill="#ff6b4a"/>
+    <circle cx="41.6" cy="14.4" r="3" fill="#fff8ee"/>
+    <rect x="20" y="38" width="25" height="4" rx="2" fill="#e04f31"/>
+    <!-- Rumpf -->
+    <path d="M14 43.5 H50 L45.5 50.5 Q44.6 52 42.6 52 H21.4 Q19.4 52 18.5 50.5 Z" fill="#f6efe4"/>
+    <path d="M10 57 q5 -3 10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="#fff8ee" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+  </g>
+</svg>

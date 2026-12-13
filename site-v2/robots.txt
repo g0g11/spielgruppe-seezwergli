@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /danke.html
+Disallow: /fehler.html
+
+Sitemap: https://www.spielgruppe-seezwergli.ch/sitemap.xml

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Spielgruppe Seezwergli – Designvorschläge</title>
+  <link rel="icon" href="v2/assets/img/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Figtree"; font-weight: 400; src: url("v2/assets/fonts/figtree-400.woff2") format("woff2"); }
+    @font-face { font-family: "Figtree"; font-weight: 600; src: url("v2/assets/fonts/figtree-600.woff2") format("woff2"); }
+    @font-face { font-family: "Fraunces"; font-weight: 600; src: url("v2/assets/fonts/fraunces-600.woff2") format("woff2"); }
+    @font-face { font-family: "Fredoka"; font-weight: 700; src: url("v1/assets/fonts/fredoka-700.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Figtree", system-ui, sans-serif; background: #f4f1ec; color: #17323a; line-height: 1.6; }
+    main { width: min(100% - 2rem, 1080px); margin: 0 auto; padding: 3.5rem 0 4rem; }
+    header { text-align: center; margin-bottom: 2.8rem; }
+    header small { font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #0b7f87; font-size: .78rem; }
+    h1 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(2rem, 5vw, 3rem); margin: .4rem 0 .6rem; line-height: 1.15; }
+    header p { max-width: 620px; margin: 0 auto; color: #4b636a; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .card { display: flex; flex-direction: column; background: #fff; border-radius: 28px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 20px 40px -24px rgba(23,50,58,.35); transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -24px rgba(23,50,58,.45); }
+    .visual { height: 260px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .v1 .visual { background: #fff8ec; }
+    .v1 .visual::before { content: ""; position: absolute; inset: auto 0 0 0; height: 70px; background: #ffc93c; border-radius: 50% 50% 0 0 / 30px 30px 0 0; }
+    .v2 .visual { background: #dff3f1; }
+    .visual img { position: relative; height: 220px; width: auto; }
+    .body { padding: 1.6rem 1.8rem 1.9rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+    .tag { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #4b636a; }
+    .v1 h2 { font-family: "Fredoka", sans-serif; font-weight: 700; color: #ef5144; }
+    .v2 h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; color: #0b7f87; }
+    h2 { font-size: 1.9rem; margin: 0; line-height: 1.1; }
+    .body p { margin: 0; color: #4b636a; }
+    .dots { display: flex; gap: .4rem; margin-top: .3rem; }
+    .dots span { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+    ul { margin: .2rem 0 0; padding-left: 1.1em; color: #4b636a; font-size: .96rem; }
+    .go { margin-top: auto; padding-top: 1rem; font-weight: 600; color: #17323a; }
+    .go span { display: inline-block; transition: transform .15s; }
+    .card:hover .go span { transform: translateX(4px); }
+    footer { text-align: center; margin-top: 2.6rem; font-size: .9rem; color: #4b636a; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <small>Spielgruppe Seezwergli · Altendorf</small>
+      <h1>Zwei Designvorschläge</h1>
+      <p>Beide Versionen haben dieselben Inhalte und Funktionen. Sie unterscheiden sich in Logo, Farben, Schriften und Stimmung. Die Formulare sind in der Vorschau noch nicht aktiv.</p>
+    </header>
+    <div class="grid">
+      <a class="card v1" href="v1/">
+        <div class="visual"><img src="v1/assets/img/hero.svg" alt=""></div>
+        <div class="body">
+          <span class="tag">Version 1</span>
+          <h2>Bunt</h2>
+          <p>Fröhlich und verspielt, mit Regenbogen-Logo und einem Zwerg als «i».</p>
+          <div class="dots" aria-hidden="true"><span style="background:#22b5bf"></span><span style="background:#ef5144"></span><span style="background:#ffc93c"></span><span style="background:#2fa36b"></span><span style="background:#ff8fb8"></span></div>
+          <ul><li>Kräftige Farbflächen und Wellen</li><li>Runde Schrift Fredoka</li><li>Anmeldeformular auf einer Seite</li></ul>
+          <span class="go">Version 1 ansehen <span>→</span></span>
+        </div>
+      </a>
+      <a class="card v2" href="v2/">
+        <div class="visual"><img src="v2/assets/img/hero-arch.svg" alt=""></div>
+        <div class="body">
+          <span class="tag">Version 2</span>
+          <h2>Seeufer</h2>
+          <p>Ruhig und warm, mit einem Segelboot, dessen Segel eine Zipfelmütze ist.</p>
+          <div class="dots" aria-hidden="true"><span style="background:#0f9aa3"></span><span style="background:#ff6b4a"></span><span style="background:#ffc857"></span><span style="background:#f6efe4"></span><span style="background:#17323a"></span></div>
+          <ul><li>Sanfte Töne, viel Weissraum</li><li>Serifenschrift Fraunces</li><li>Anmeldung in 4 Schritten mit Kostenrechner</li></ul>
+          <span class="go">Version 2 ansehen <span>→</span></span>
+        </div>
+      </a>
+    </div>
+    <footer>Entwurf, nicht öffentlich verlinkt</footer>
+  </main>
+</body>
+</html>
