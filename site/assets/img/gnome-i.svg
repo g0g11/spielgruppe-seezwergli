@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 112" role="img" aria-label="Zwerg">
+  <path d="M7 40 L22 4 L33 40 Z" fill="#ef5144"/>
+  <circle cx="22" cy="6" r="5" fill="#ffc93c"/>
+  <rect x="5" y="37" width="30" height="7" rx="3.5" fill="#d63a2e"/>
+  <circle cx="20" cy="52" r="12" fill="#ffd9c2"/>
+  <circle cx="15.5" cy="50" r="1.8" fill="#1f2a44"/>
+  <circle cx="24.5" cy="50" r="1.8" fill="#1f2a44"/>
+  <circle cx="12.5" cy="55.5" r="2.4" fill="#ff8fb8" opacity=".8"/>
+  <circle cx="27.5" cy="55.5" r="2.4" fill="#ff8fb8" opacity=".8"/>
+  <path d="M16.5 56 Q20 59 23.5 56" stroke="#1f2a44" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <rect x="9" y="64" width="22" height="44" rx="11" fill="#e0457f"/>
+  <rect x="9" y="80" width="22" height="5" fill="#ffc93c"/>
+</svg>

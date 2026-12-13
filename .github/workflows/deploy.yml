@@ -1,0 +1,107 @@
+name: Deploy Webseite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # OIDC-Anmeldung bei Azure (Federated Credential, kein Secret)
+  contents: read
+
+env:
+  RESOURCE_GROUP: rg-seezwergli-prod
+  NODE_VERSION: "22"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: API-Tests
+        working-directory: api
+        run: |
+          npm ci
+          npm test
+      - name: Bicep prüfen
+        run: az bicep build --file infra/main.bicep --stdout > /dev/null
+
+  deploy:
+    needs: test
+    # Läuft erst, wenn die Azure-Variablen gesetzt sind
+    if: github.event_name != 'pull_request' && vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Infrastruktur bereitstellen
+        id: infra
+        run: |
+          out=$(az deployment group create \
+            --resource-group "$RESOURCE_GROUP" \
+            --name "seezwergli-${GITHUB_RUN_NUMBER}" \
+            --parameters infra/prod.bicepparam \
+            --query properties.outputs -o json)
+          for k in storageAccountName functionAppName apiBase websiteUrl; do
+            echo "$k=$(echo "$out" | jq -r ".$k.value")" >> "$GITHUB_OUTPUT"
+          done
+
+      - name: Statische Website aktivieren
+        run: |
+          az storage blob service-properties update \
+            --account-name "${{ steps.infra.outputs.storageAccountName }}" \
+            --auth-mode login \
+            --static-website --index-document index.html --404-document 404.html
+
+      - name: API-Adresse in die Webseite einsetzen
+        run: |
+          grep -rl "__API_BASE__" site | xargs sed -i "s#__API_BASE__#${{ steps.infra.outputs.apiBase }}#g"
+
+      - name: Webseite hochladen
+        run: |
+          acct="${{ steps.infra.outputs.storageAccountName }}"
+          # HTML kurz cachen, Assets lange
+          az storage blob upload-batch --account-name "$acct" --auth-mode login --overwrite \
+            -d '$web' -s site --pattern "*.html" --content-cache-control "public, max-age=300"
+          az storage blob upload-batch --account-name "$acct" --auth-mode login --overwrite \
+            -d '$web' -s site --pattern "assets/*" --content-cache-control "public, max-age=604800"
+          az storage blob upload-batch --account-name "$acct" --auth-mode login --overwrite \
+            -d '$web' -s site --pattern "*.txt"
+          az storage blob upload-batch --account-name "$acct" --auth-mode login --overwrite \
+            -d '$web' -s site --pattern "*.xml"
+          # config.js darf nicht lange gecacht werden
+          az storage blob upload --account-name "$acct" --auth-mode login --overwrite \
+            -c '$web' -n assets/js/config.js -f site/assets/js/config.js \
+            --content-type "application/javascript" --content-cache-control "no-cache"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: API bauen
+        working-directory: api
+        run: npm ci --omit=dev
+
+      - name: API bereitstellen
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ steps.infra.outputs.functionAppName }}
+          package: api
+          sku: flexconsumption
+
+      - name: Zusammenfassung
+        run: |
+          echo "### Webseite: ${{ steps.infra.outputs.websiteUrl }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "API: ${{ steps.infra.outputs.apiBase }}" >> "$GITHUB_STEP_SUMMARY"

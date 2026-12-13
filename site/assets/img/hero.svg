@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-labelledby="t">
+  <title id="t">Drei Zwerge segeln in einem roten Boot über den See, im Hintergrund Berge und Sonne</title>
+  <style>
+    .sun { animation: spin 40s linear infinite; transform-origin: 392px 118px; }
+    .boat { animation: bob 4.5s ease-in-out infinite; transform-origin: 250px 360px; }
+    .w1 { animation: drift 7s ease-in-out infinite; }
+    .w2 { animation: drift 9s ease-in-out infinite reverse; }
+    .cloud { animation: drift 14s ease-in-out infinite; }
+    .bird { animation: fly 10s ease-in-out infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(7px) rotate(2deg); } }
+    @keyframes drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
+    @keyframes fly { 0%,100% { transform: translate(0,0); } 50% { transform: translate(18px,-8px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <clipPath id="c"><circle cx="260" cy="260" r="250"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fe3ea"/><stop offset="1" stop-color="#d9f3f4"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22b5bf"/><stop offset="1" stop-color="#138891"/>
+    </linearGradient>
+  </defs>
+  <circle cx="260" cy="260" r="258" fill="#fff"/>
+  <g clip-path="url(#c)">
+    <rect width="520" height="520" fill="url(#sky)"/>
+    <!-- Sonne -->
+    <g class="sun">
+      <g stroke="#ffc93c" stroke-width="9" stroke-linecap="round">
+        <line x1="392" y1="42" x2="392" y2="60"/><line x1="392" y1="176" x2="392" y2="194"/>
+        <line x1="316" y1="118" x2="334" y2="118"/><line x1="450" y1="118" x2="468" y2="118"/>
+        <line x1="338" y1="64" x2="351" y2="77"/><line x1="433" y1="159" x2="446" y2="172"/>
+        <line x1="338" y1="172" x2="351" y2="159"/><line x1="433" y1="77" x2="446" y2="64"/>
+      </g>
+    </g>
+    <circle cx="392" cy="118" r="44" fill="#ffc93c"/>
+    <!-- Wolken -->
+    <g class="cloud" fill="#fff">
+      <ellipse cx="120" cy="110" rx="46" ry="20"/><ellipse cx="150" cy="96" rx="30" ry="22"/><ellipse cx="98" cy="100" rx="22" ry="16"/>
+    </g>
+    <!-- Vögel -->
+    <g class="bird" fill="none" stroke="#1f2a44" stroke-width="3.5" stroke-linecap="round">
+      <path d="M220 80 q8 -8 16 0 q8 -8 16 0"/><path d="M262 104 q6 -6 12 0 q6 -6 12 0"/>
+    </g>
+    <!-- Berge -->
+    <path d="M-10 290 L80 190 L130 235 L205 150 L290 250 L345 205 L430 270 L530 200 L530 300 L-10 300 Z" fill="#7fcf9f"/>
+    <path d="M205 150 L232 181 L218 178 L205 190 L192 176 L180 179 Z" fill="#fff"/>
+    <path d="M80 190 L100 212 L88 210 L78 220 L70 206 Z" fill="#fff"/>
+    <path d="M-10 300 Q60 255 140 285 T300 280 T530 270 L530 320 L-10 320 Z" fill="#2fa36b"/>
+    <!-- Häuschen (Altendorf am See) -->
+    <g transform="translate(372 254)">
+      <rect x="0" y="12" width="26" height="20" fill="#fff8ec"/><path d="M-4 14 L13 0 L30 14 Z" fill="#ef5144"/>
+      <rect x="10" y="20" width="7" height="12" fill="#1f2a44"/>
+      <rect x="34" y="16" width="20" height="16" fill="#fff8ec"/><path d="M31 18 L44 6 L57 18 Z" fill="#3d7fe0"/>
+    </g>
+    <!-- See -->
+    <rect x="0" y="305" width="520" height="220" fill="url(#lake)"/>
+    <g class="w1" fill="none" stroke="#d9f3f4" stroke-width="5" stroke-linecap="round" opacity=".8">
+      <path d="M40 340 q15 -10 30 0 q15 10 30 0"/><path d="M380 330 q15 -10 30 0 q15 10 30 0"/>
+      <path d="M90 450 q15 -10 30 0 q15 10 30 0"/>
+    </g>
+    <g class="w2" fill="none" stroke="#9fe3ea" stroke-width="5" stroke-linecap="round" opacity=".8">
+      <path d="M330 455 q15 -10 30 0 q15 10 30 0"/><path d="M200 480 q15 -10 30 0 q15 10 30 0"/>
+    </g>
+    <!-- Boot mit drei Zwergen -->
+    <g class="boat">
+      <!-- Segel -->
+      <line x1="330" y1="200" x2="330" y2="340" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/>
+      <path d="M336 208 L336 322 L400 322 Z" fill="#fff"/>
+      <path d="M324 220 L324 318 L280 318 Z" fill="#ffc93c"/>
+      <path d="M330 200 L356 208 L330 216 Z" fill="#ff8fb8"/>
+      <!-- Zwerg 1 (rot) -->
+      <g transform="translate(152 268)">
+        <path d="M6 34 L24 0 L42 34 Z" fill="#ef5144"/><circle cx="25" cy="2" r="6" fill="#fff"/>
+        <circle cx="24" cy="46" r="15" fill="#ffd9c2"/>
+        <path d="M10 46 Q24 82 38 46 Z" fill="#fff"/>
+        <circle cx="19" cy="44" r="2.2" fill="#1f2a44"/><circle cx="29" cy="44" r="2.2" fill="#1f2a44"/>
+        <circle cx="14" cy="50" r="3" fill="#ff8fb8"/><circle cx="34" cy="50" r="3" fill="#ff8fb8"/>
+        <rect x="4" y="30" width="40" height="7" rx="3.5" fill="#d63a2e"/>
+      </g>
+      <!-- Zwerg 2 (grün) -->
+      <g transform="translate(204 258)">
+        <path d="M6 40 L20 0 L42 40 Z" fill="#2fa36b"/><circle cx="20" cy="2" r="6" fill="#ffc93c"/>
+        <circle cx="24" cy="54" r="15" fill="#ffd9c2"/>
+        <circle cx="19" cy="52" r="2.2" fill="#1f2a44"/><circle cx="29" cy="52" r="2.2" fill="#1f2a44"/>
+        <circle cx="14" cy="58" r="3" fill="#ff8fb8"/><circle cx="34" cy="58" r="3" fill="#ff8fb8"/>
+        <path d="M19 59 Q24 64 29 59" stroke="#1f2a44" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <rect x="4" y="37" width="40" height="7" rx="3.5" fill="#23804f"/>
+      </g>
+      <!-- Zwerg 3 (blau) -->
+      <g transform="translate(258 270)">
+        <path d="M6 32 L30 2 L42 32 Z" fill="#3d7fe0"/><circle cx="31" cy="3" r="6" fill="#ff8fb8"/>
+        <circle cx="24" cy="44" r="15" fill="#ffd9c2"/>
+        <circle cx="19" cy="42" r="2.2" fill="#1f2a44"/><circle cx="29" cy="42" r="2.2" fill="#1f2a44"/>
+        <circle cx="14" cy="48" r="3" fill="#ff8fb8"/><circle cx="34" cy="48" r="3" fill="#ff8fb8"/>
+        <path d="M19 49 Q24 54 29 49" stroke="#1f2a44" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <rect x="4" y="29" width="40" height="7" rx="3.5" fill="#2c64b8"/>
+        <!-- winkende Hand -->
+        <circle cx="50" cy="20" r="6" fill="#ffd9c2"/>
+      </g>
+      <!-- Rumpf -->
+      <path d="M120 325 L410 325 Q395 385 340 392 L190 392 Q138 385 120 325 Z" fill="#ef5144"/>
+      <rect x="120" y="322" width="290" height="12" rx="6" fill="#d63a2e"/>
+      <circle cx="190" cy="358" r="9" fill="#fff8ec"/><circle cx="240" cy="358" r="9" fill="#fff8ec"/>
+      <circle cx="290" cy="358" r="9" fill="#fff8ec"/><circle cx="340" cy="358" r="9" fill="#fff8ec"/>
+    </g>
+  </g>
+  <circle cx="260" cy="260" r="250" fill="none" stroke="#fff" stroke-width="10"/>
+</svg>

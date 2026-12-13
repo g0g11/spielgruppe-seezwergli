@@ -1,0 +1,7 @@
+node_modules/
+api/local.settings.json
+.env
+*.zip
+
+# Quelldokumente nicht veröffentlichen
+*.pdf
